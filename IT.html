@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ปิยพงศ์ อนุรัตน์ — Monochrome Space Profile</title>
+  <link rel="stylesheet" href="op.css" />
+</head>
+<body>
+  <canvas id="starfield"></canvas>
+  <div class="space-grid"></div>
+  <div class="nebula-layer"></div>
+  <div class="vignette"></div>
+
+  <header class="navbar">
+    <a href="#home" class="logo" data-page="home">
+      <span class="logo-mark">◈</span>
+      <span>PIYAPHONG</span><small>.ORBIT</small>
+    </a>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#home" class="nav-link active" data-page="home">00 / หน้าแรก</a>
+      <a href="#about" class="nav-link" data-page="about">01 / ประวัติ</a>
+      <a href="#projects" class="nav-link" data-page="projects">02 / ผลงาน</a>
+      <a href="#contact" class="nav-link" data-page="contact">03 / ติดต่อ</a>
+    </nav>
+
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="เปิดเมนู">☰</button>
+  </header>
+
+  <main class="container">
+    <!-- 00 / หน้าแรก -->
+    <section id="page-home" class="page active">
+      <div class="hero">
+        <div class="status-pill">
+          <span class="pulse-dot"></span>
+          <span>TELEMETRY ONLINE · CHIANG MAI, TH</span>
+        </div>
+
+        <h1 class="hero-title">
+          ปิยพงศ์
+          <span>อนุรัตน์</span>
+        </h1>
+
+        <p class="hero-desc">
+          นักพัฒนา &amp; นักออกแบบสายสร้างสรรค์ที่หลงใหลในความคมชัดของโทนขาว-ดำ
+          สถาปัตยกรรมเว็บที่ลื่นไหล งานฮาร์ดแวร์ และความเงียบสงบของห้วงอวกาศ
+        </p>
+
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary" data-page="projects">สำรวจผลงาน</a>
+          <a href="#about" class="btn btn-ghost" data-page="about">แฟ้มประวัติ</a>
+          <a href="#contact" class="btn btn-ghost" data-page="contact">ส่งสัญญาณ</a>
+        </div>
+
+        <div class="hud-stats">
+          <div class="hud-box">
+            <span class="hud-num">16</span>
+            <span class="hud-label">AGE / ปี</span>
+          </div>
+          <div class="hud-box">
+            <span class="hud-num">04+</span>
+            <span class="hud-label">CORE STACKS</span>
+          </div>
+          <div class="hud-box">
+            <span class="hud-num">3D/WEB</span>
+            <span class="hud-label">CRAFT FOCUS</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="orbital-stage">
+        <div class="coord-tag top-left">LAT 18.78° N</div>
+        <div class="coord-tag bottom-right">MONO-SPACE v3.2</div>
+
+        <div class="orbit-ring r-outer"><span class="orbit-node"></span></div>
+        <div class="orbit-ring r-mid"><span class="orbit-node node-sm"></span></div>
+        <div class="orbit-ring r-inner"></div>
+
+        <div class="avatar-orbit" id="homeAvatarFrame">
+          <img
+  id="homeAvatarImg"
+  src="img/avatar.jpg"
+  alt="รูปโปรไฟล์หน้าหลักของ ปิยพงศ์ อนุรัตน์"
+  onload="this.parentElement.classList.add('has-image')"
+/>
+          <div class="avatar-placeholder">
+            <span>◈</span>
+            <small>ใส่รูปหน้าหลัก</small>
+          </div>
+          <label class="avatar-overlay-btn" for="avatarFileInput">เปลี่ยนรูป</label>
+        </div>
+
+        <div class="photo-controls">
+          <input type="file" id="avatarFileInput" accept="image/*" hidden />
+          <label class="mini-btn" for="avatarFileInput">เลือกรูปจากเครื่อง</label>
+          <input type="url" id="avatarUrlInput" placeholder="หรือวางลิงก์รูปภาพ (.jpg / .png)..." />
+          <button type="button" class="mini-btn" id="applyAvatarUrl">ใช้ลิงก์</button>
+          <button type="button" class="mini-btn" id="clearAvatarBtn">ลบรูป</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 / ประวัติ -->
+    <section id="page-about" class="page">
+      <div class="section-head">
+        <span class="section-index">01</span>
+        <h2>ABOUT &amp; <span>HISTORY</span></h2>
+      </div>
+
+      <div class="grid-2">
+        <article class="panel profile-card">
+          <div class="profile-header">
+            <div class="about-photo-box" id="aboutPhotoFrame">
+              <img
+  id="aboutAvatarImg"
+  src="img/avatar.jpg"
+  alt="รูปโปรไฟล์หน้าประวัติของ ปิยพงศ์ อนุรัตน์"
+  onload="this.parentElement.classList.add('has-image')"
+/>
+              <div class="avatar-placeholder compact">
+                <span>IMG</span>
+                <small>รูปประวัติ</small>
+              </div>
+            </div>
+
+            <div class="profile-summary">
+              <span class="tag">IDENTITY</span>
+              <h3>ปิยพงศ์ อนุรัตน์</h3>
+              <p class="lead">
+                สนใจการเขียนโปรแกรม การพัฒนาเว็บไซต์ การประกอบ/เช็กฮาร์ดแวร์
+                และงานสร้างสรรค์ 3D แบบลงมือทำจริง
+              </p>
+              <div class="photo-actions-inline">
+                <label class="mini-btn" for="avatarFileInput">อัปโหลดรูป</label>
+                <button type="button" class="mini-btn" id="clearAvatarBtnAbout">ลบรูป</button>
+              </div>
+            </div>
+          </div>
+
+          <dl class="meta-grid">
+            <div><dt>ชื่อ-นามสกุล</dt><dd>ปิยพงศ์ อนุรัตน์</dd></div>
+            <div><dt>อายุ</dt><dd>16 ปี</dd></div>
+            <div><dt>บทบาท</dt><dd>Developer · Modder · Creator</dd></div>
+            <div><dt>พิกัด</dt><dd>Chiang Mai, Thailand</dd></div>
+          </dl>
+        </article>
+
+        <article class="panel">
+          <div class="panel-top">
+            <h3>ทักษะหลัก</h3>
+            <span class="tag">CAPABILITIES</span>
+          </div>
+          <div class="skill-list">
+            <div class="skill-item">
+              <div class="skill-row"><span>HTML5 / CSS3 / Glass UI</span><span>90%</span></div>
+              <div class="meter"><i style="--w: 90%"></i></div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-row"><span>JavaScript &amp; Canvas</span><span>80%</span></div>
+              <div class="meter"><i style="--w: 80%"></i></div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-row"><span>C / C++ &amp; Arduino</span><span>75%</span></div>
+              <div class="meter"><i style="--w: 75%"></i></div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-row"><span>Blockbench 3D &amp; PC Hardware</span><span>78%</span></div>
+              <div class="meter"><i style="--w: 78%"></i></div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="grid-2 mt-24">
+        <article class="panel">
+          <div class="panel-top">
+            <h3>ประวัติการเรียน</h3>
+            <span class="tag">EDUCATION</span>
+          </div>
+          <div class="timeline">
+            <div class="tl-entry">
+              <span class="tl-badge">PRESENT</span>
+              <h4>วิทยาลัยเทคโนโลยีพายัพและบริการธุรกิจ</h4>
+              <p>ศึกษาด้านเทคโนโลยีคอมพิวเตอร์ การเขียนโปรแกรม C/C++, โครงสร้างข้อมูล, ระบบเครือข่าย, HTML5 และไมโครคอนโทรลเลอร์ Arduino</p>
+            </div>
+            <div class="tl-entry">
+              <span class="tl-badge">FOUNDATION</span>
+              <h4>ระดับมัธยมศึกษา</h4>
+              <p>พื้นฐานด้านวิทยาศาสตร์ คณิตศาสตร์ และเริ่มทดลองด้านคอมพิวเตอร์กับงานออกแบบ</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-top">
+            <h3>ประสบการณ์</h3>
+            <span class="tag">EXPERIENCE</span>
+          </div>
+          <div class="timeline">
+            <div class="tl-entry">
+              <span class="tl-badge">2026</span>
+              <h4>พัฒนาโปรแกรม &amp; ฮาร์ดแวร์</h4>
+              <p>สร้างชุดโปรแกรมฝึกตรรกะ C/C++, ต่อวงจร Arduino และตรวจเช็ก/ประกอบฮาร์ดแวร์เดสก์ท็อป</p>
+            </div>
+            <div class="tl-entry">
+              <span class="tl-badge">2026</span>
+              <h4>3D Modeling &amp; Modding</h4>
+              <p>ปั้นโมเดลและจัด UV Texture ใน Blockbench พร้อมแก้ปัญหา Dependency ของ Modpack</p>
+            </div>
+            <div class="tl-entry">
+              <span class="tl-badge">2026</span>
+              <h4>ปฏิบัติงานสำนักงาน</h4>
+              <p>ทำงานร่วมกับทีมและหัวหน้างาน ใช้ระบบ Windows และอุปกรณ์ต่อพ่วงในงานประจำวัน</p>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <article class="panel mt-24">
+        <div class="panel-top">
+          <h3>งานอดิเรก &amp; ความสนใจ</h3>
+          <span class="tag">HOBBIES</span>
+        </div>
+        <div class="chips">
+          <span class="chip">✦ เขียนโค้ด &amp; ทดลองเว็บ</span>
+          <span class="chip">✦ ปั้น 3D &amp; Modding</span>
+          <span class="chip">✦ จัดสเปก &amp; ซ่อมคอม</span>
+          <span class="chip">✦ เกมแนว RPG / แอ็กชัน</span>
+          <span class="chip">✦ อนิเมะ &amp; มังงะ</span>
+          <span class="chip">✦ ออกแบบตัวละคร &amp; Lore</span>
+        </div>
+      </article>
+    </section>
+
+    <!-- 02 / ผลงาน -->
+    <section id="page-projects" class="page">
+      <div class="section-head">
+        <span class="section-index">02</span>
+        <h2>SELECTED <span>WORKS</span></h2>
+      </div>
+
+      <div class="filters">
+        <button class="filter-btn active" type="button" data-filter="all">ทั้งหมด</button>
+        <button class="filter-btn" type="button" data-filter="web">Web</button>
+        <button class="filter-btn" type="button" data-filter="code">Code</button>
+        <button class="filter-btn" type="button" data-filter="design">3D &amp; UI</button>
+      </div>
+
+      <div class="project-grid" id="projectGrid"></div>
+    </section>
+
+    <!-- 03 / ติดต่อ -->
+    <section id="page-contact" class="page">
+      <div class="section-head">
+        <span class="section-index">03</span>
+        <h2>COMMS <span>CHANNEL</span></h2>
+      </div>
+
+      <div class="grid-2">
+        <article class="panel">
+          <div class="panel-top">
+            <h3>ช่องทางการติดต่อ</h3>
+            <span class="tag">DIRECT</span>
+          </div>
+          <p class="lead">กดคัดลอกข้อมูลหรือเปิดลิงก์ช่องทางที่ต้องการได้ทันที</p>
+
+          <div class="contact-list">
+            <div class="contact-row">
+              <div>
+                <small>EMAIL</small>
+                <strong>contact@piyaphong.dev</strong>
+              </div>
+              <button type="button" class="mini-btn" data-copy="contact@piyaphong.dev">คัดลอก</button>
+            </div>
+
+            <div class="contact-row">
+              <div>
+                <small>LINE ID</small>
+                <strong>@piyaphong.dev</strong>
+              </div>
+              <button type="button" class="mini-btn" data-copy="@piyaphong.dev">คัดลอก</button>
+            </div>
+
+            <div class="contact-row">
+              <div>
+                <small>DISCORD</small>
+                <strong>piyaphong#0000</strong>
+              </div>
+              <button type="button" class="mini-btn" data-copy="piyaphong#0000">คัดลอก</button>
+            </div>
+
+            <div class="contact-row">
+              <div>
+                <small>GITHUB</small>
+                <a href="https://github.com/" target="_blank" rel="noopener noreferrer">github.com/piyaphong</a>
+              </div>
+              <a class="mini-btn" href="https://github.com/" target="_blank" rel="noopener noreferrer">เปิด</a>
+            </div>
+
+            <div class="contact-row">
+              <div>
+                <small>FACEBOOK / IG</small>
+                <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">fb.com/piyaphong.anurat</a>
+              </div>
+              <a class="mini-btn" href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">เปิด</a>
+            </div>
+          </div>
+        </article>
+
+        <form class="panel form-panel" id="contactForm">
+          <div class="panel-top">
+            <h3>ส่งข้อความ</h3>
+            <span class="tag">TRANSMIT</span>
+          </div>
+
+          <label>
+            <span>ชื่อของคุณ</span>
+            <input type="text" id="senderName" placeholder="กรอกชื่อ..." required />
+          </label>
+          <label>
+            <span>อีเมล</span>
+            <input type="email" id="senderEmail" placeholder="name@example.com" required />
+          </label>
+          <label>
+            <span>ช่องทางตอบกลับ</span>
+            <select id="replyChannel">
+              <option value="Email">Email</option>
+              <option value="LINE">LINE</option>
+              <option value="Discord">Discord</option>
+            </select>
+          </label>
+          <label>
+            <span>รายละเอียด</span>
+            <textarea id="senderMessage" rows="4" placeholder="พิมพ์ข้อความที่ต้องการส่ง..." required></textarea>
+          </label>
+
+          <button type="submit" class="btn btn-primary full">ส่งสัญญาณ →</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal" id="projectModal" role="dialog" aria-modal="true">
+    <div class="modal-card panel">
+      <button class="modal-close" id="modalClose" type="button" aria-label="ปิด">✕</button>
+      <span class="tag" id="modalTag">TAG</span>
+      <h3 id="modalTitle">ชื่อผลงาน</h3>
+      <p id="modalDesc" class="lead"></p>
+      <div class="modal-tech" id="modalTech"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <button class="motion-btn" id="motionToggle" type="button">MOTION: ON</button>
+
+  <script src="ja.js"></script>
+</body>
+</html>
